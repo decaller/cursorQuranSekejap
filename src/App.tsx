@@ -9,6 +9,7 @@ export function App() {
   const [highlightColor, setHighlightColor] = useState<string>("rgba(245, 158, 11, 0.25)") // amber-500 with opacity
   const [borderColor, setBorderColor] = useState<string>("#f59e0b") // amber-500
   const [glowEffect, setGlowEffect] = useState<boolean>(true)
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true)
   const containerRef = useRef<HTMLDivElement>(null)
   
   // Dimensions of the original image
@@ -181,7 +182,26 @@ export function App() {
     <div className="flex flex-col lg:flex-row min-h-screen bg-slate-950 text-slate-100 font-sans antialiased overflow-hidden">
       
       {/* Sidebar Control Panel */}
-      <div className="w-full lg:w-[450px] bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800 p-6 flex flex-col justify-between shrink-0 shadow-2xl z-10 overflow-y-auto">
+      <div 
+        className={`relative bg-slate-900 flex flex-col justify-between shrink-0 shadow-2xl z-20 overflow-y-auto transition-all duration-300 ease-in-out ${
+          isSidebarOpen 
+            ? "w-full lg:w-[420px] p-6 border-b lg:border-b-0 lg:border-r border-slate-800" 
+            : "w-0 p-0 border-0 overflow-hidden"
+        }`}
+      >
+        {/* Floating Close Button (Sticks out of the sidebar right edge on desktop) */}
+        {isSidebarOpen && (
+          <button 
+            onClick={() => setIsSidebarOpen(false)}
+            className="absolute top-6 right-4 w-8 h-8 rounded-full bg-slate-950 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-amber-500 hover:border-amber-500 shadow-lg cursor-pointer transition-all duration-200 z-50 group"
+            title="Hide Sidebar"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 group-hover:scale-110 transition-transform">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+        )}
+
         <div className="space-y-6">
           
           {/* App Header */}
@@ -328,6 +348,20 @@ export function App() {
         ref={containerRef}
         className="flex-1 bg-slate-950 overflow-y-auto relative flex justify-center p-4 lg:p-8 scrollbar-thin scrollbar-track-slate-950 scrollbar-thumb-slate-800"
       >
+        {/* Floating Open Button (Visible only when sidebar is hidden) */}
+        {!isSidebarOpen && (
+          <button
+            onClick={() => setIsSidebarOpen(true)}
+            className="absolute top-6 left-6 w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-amber-400 hover:border-amber-400/50 shadow-[0_0_20px_rgba(0,0,0,0.5)] cursor-pointer transition-all duration-200 z-50 group hover:scale-105"
+            title="Show Controls Sidebar"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 group-hover:rotate-12 transition-transform">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M9 3v18" />
+            </svg>
+          </button>
+        )}
+
         {/* Quran Page Container - Direct and clean */}
         <div className="w-full max-w-[760px] relative aspect-[2546/3505] shadow-[0_0_60px_rgba(0,0,0,0.85)] bg-white select-none rounded-xl overflow-hidden my-auto border border-slate-800/10">
           
