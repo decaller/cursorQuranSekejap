@@ -367,7 +367,7 @@ export function App() {
           
           {/* The actual high-resolution Quran Page Image */}
           <img 
-            src="/page3-1.png" 
+            src="./page3-1.png" 
             alt="Quran Page 3" 
             className="w-full h-full object-cover pointer-events-none"
           />
